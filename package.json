@@ -1,0 +1,17 @@
+{
+  "name": "browser-history-engine",
+  "version": "1.0.0",
+  "description": "An in-memory browser history and tab cycle engine",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "express": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Browser History and Tab Cycle Engine</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main class="container-fluid workspace">
+      <h1 class="visually-hidden">Browser History and Tab Cycle Engine</h1>
+      <section class="browser-window" aria-label="Demo browser">
+        <nav aria-label="Browser tabs">
+          <div id="tabs" class="tab-list"></div>
+          <div class="tab-actions">
+            <button data-path="tabs">Open tab</button>
+            <button data-path="tabs/previous">Previous tab</button>
+            <button data-path="tabs/next">Next tab</button>
+          </div>
+        </nav>
+        <form id="visit-form" aria-label="Navigation toolbar">
+          <button
+            type="button"
+            data-path="back"
+            class="arrow"
+            title="Show the previous page"
+            aria-label="Back"
+          >
+            &lt;
+          </button>
+          <button
+            type="button"
+            data-path="forward"
+            class="arrow"
+            title="Show the next page"
+            aria-label="Forward"
+          >
+            &gt;
+          </button>
+          <label for="page" class="visually-hidden">Address</label>
+          <input
+            id="page"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Enter a demo address"
+          />
+          <button type="submit" class="visit">Visit</button>
+        </form>
+        <article id="page-view" aria-label="Page content"></article>
+        <p id="message" role="status" aria-live="polite">
+          Loading browser state…
+        </p>
+      </section>
+      <section aria-labelledby="behind">
+        <header class="page-header">
+          <h2 id="behind">Behind the scenes</h2>
+          <output id="summary">Loading checks…</output>
+        </header>
+        <div class="history-grid">
+          <section class="panel">
+            <h3>Back history</h3>
+            <ol class="stack" id="back-stack"></ol>
+          </section>
+          <section class="panel current">
+            <h3>Current page</h3>
+            <p id="current-page">—</p>
+          </section>
+          <section class="panel">
+            <h3>Forward history</h3>
+            <ol class="stack" id="forward-stack"></ol>
+          </section>
+        </div>
+
+        <div class="details-grid">
+          <section class="panel">
+            <h3>Action log</h3>
+            <p id="empty-log" hidden>No actions yet.</p>
+            <div
+              class="scroll-area"
+              id="log-area"
+              role="region"
+              aria-label="Action log, newest first"
+              tabindex="0"
+              hidden
+            >
+              <table>
+                <caption class="visually-hidden">
+                  Action log, newest first
+                </caption>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Time</th>
+                    <th>Tab</th>
+                    <th>Action</th>
+                    <th>Page</th>
+                    <th>Result</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody id="log"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel">
+            <h3>Consistency checks</h3>
+            <ul id="checks"></ul>
+          </section>
+        </div>
+
+        <footer><button class="reset" data-path="reset">Reset</button></footer>
+      </section>
+    </main>
+  </body>
+</html>
